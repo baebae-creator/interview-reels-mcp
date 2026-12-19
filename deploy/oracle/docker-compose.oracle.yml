@@ -1,0 +1,24 @@
+# 오라클 무료 서버용: 앱 + Caddy(자동 HTTPS). 도메인 없이 <공인IP>.sslip.io 주소를 쓴다.
+services:
+  app:
+    build: ../..
+    restart: unless-stopped
+    env_file: .env
+    volumes:
+      - ./data:/data
+    # 80/443만 Caddy가 받고, 앱 포트(8765)는 바깥에 열지 않는다.
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    # ${DOMAIN}은 같은 폴더 .env에서 채워진다(접근 키는 Caddy에 넘기지 않음)
+    ports:
+      - "80:80"
+      - "443:443"
+    command: caddy reverse-proxy --from ${DOMAIN} --to app:8765
+    volumes:
+      - caddy_data:/data        # 인증서 보관(재시작해도 다시 발급받지 않게)
+    depends_on: [app]
+
+volumes:
+  caddy_data:

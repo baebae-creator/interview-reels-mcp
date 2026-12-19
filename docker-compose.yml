@@ -1,0 +1,23 @@
+# 집 PC·노트북·무료 VM에서 Render 없이 돌리기 (월 구독료 0원)
+#
+# 준비: 같은 폴더에 .env 파일을 만들고 아래 값을 넣는다(깃에 올리지 말 것).
+#   INTERVIEW_REELS_AUTH_TOKEN=...      # python -c "import secrets; print(secrets.token_urlsafe(32))"
+#   INTERVIEW_REELS_PUBLISHERS_JSON=... # publishers.json 내용 한 줄로 (또는 ./data/config/publishers.json 파일)
+#   CLOUDFLARE_TUNNEL_TOKEN=...         # Cloudflare Zero Trust → Networks → Tunnels → 터널 만들기에서 복사
+#
+# 실행: docker compose up -d      중지: docker compose down
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    volumes:
+      - ./data:/data              # 결과물·토큰 파일이 재시작해도 남는다
+    # 포트를 밖으로 열지 않는다. 바깥 접속은 아래 터널로만 들어온다.
+
+  tunnel:
+    image: cloudflare/cloudflared:latest
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run --token ${CLOUDFLARE_TUNNEL_TOKEN}
+    depends_on: [app]
+    # Cloudflare 대시보드의 Public Hostname 서비스 주소: http://app:8765

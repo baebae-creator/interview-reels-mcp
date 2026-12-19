@@ -1,0 +1,60 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.baebae-creator/interview-reels-mcp",
+  "title": "Interview Reels MCP",
+  "description": "Turn interview clips into vertical magazine reels and publish to YouTube, Instagram, Threads",
+  "version": "0.4.0",
+  "repository": {
+    "url": "https://github.com/baebae-creator/interview-reels-mcp",
+    "source": "github"
+  },
+  "websiteUrl": "https://github.com/baebae-creator/interview-reels-mcp",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "interview-reels-mcp",
+      "version": "0.4.0",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "INTERVIEW_REELS_OUTPUT",
+          "description": "Default folder for rendered reels (default: ./reels)",
+          "format": "string",
+          "isRequired": false,
+          "isSecret": false
+        },
+        {
+          "name": "INTERVIEW_REELS_PUBLISHER_CONFIG",
+          "description": "Path to publishers.json (default: ~/.config/interview-reels-mcp/publishers.json)",
+          "format": "string",
+          "isRequired": false,
+          "isSecret": false
+        },
+        {
+          "name": "INTERVIEW_REELS_PUBLISHERS_JSON",
+          "description": "publishers.json content as a single JSON string (for hosts that cannot mount files)",
+          "format": "string",
+          "isRequired": false,
+          "isSecret": true
+        },
+        {
+          "name": "INTERVIEW_REELS_COOKIES_FROM_BROWSER",
+          "description": "Browser to read YouTube cookies from (chrome, safari, edge, firefox)",
+          "format": "string",
+          "isRequired": false,
+          "isSecret": false
+        },
+        {
+          "name": "INTERVIEW_REELS_COOKIES",
+          "description": "Path to a cookies.txt file for yt-dlp",
+          "format": "filepath",
+          "isRequired": false,
+          "isSecret": false
+        }
+      ]
+    }
+  ]
+}

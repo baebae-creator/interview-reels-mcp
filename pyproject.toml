@@ -1,0 +1,33 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "interview-reels-mcp"
+version = "0.4.0"
+description = "인터뷰·기업·문화 영상을 릴스/쇼츠로 만들고 YouTube·Instagram·Threads에 공식 API로 올리는 MCP 서버"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "BAE", url = "https://github.com/baebae-creator" }]
+keywords = ["mcp", "youtube", "reels", "shorts", "instagram", "threads", "upload", "ffmpeg", "yt-dlp", "interview"]
+dependencies = [
+  "mcp>=1.9",
+  "yt-dlp>=2024.10.0",
+  "pillow>=10.0",
+  "numpy>=1.24",
+  "uvicorn>=0.30",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+interview-reels-mcp = "interview_reels_mcp.server:main"
+interview-reels-publisher = "interview_reels_mcp.publisher:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/interview_reels_mcp"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "README.md", "LICENSE", "tests"]

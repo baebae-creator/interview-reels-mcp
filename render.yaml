@@ -1,0 +1,16 @@
+# Render Blueprint — 대시보드에서 New → Blueprint로 이 저장소를 고르면 자동 생성된다.
+services:
+  - type: web
+    name: interview-reels-mcp
+    runtime: docker
+    plan: starter          # $7/월, 512MB·항상 켜짐(free는 15분 쉬면 잠듦). 렌더가 메모리 부족으로 죽으면 standard(2GB)로
+    region: singapore      # 한국과 가장 가까운 리전
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: INTERVIEW_REELS_AUTH_TOKEN
+        generateValue: true          # 접근 키 자동 생성(대시보드 Environment에서 확인)
+      - key: INTERVIEW_REELS_PUBLISHERS_JSON
+        sync: false                  # 채널별 토큰 JSON — 대시보드에서 직접 붙여넣기
+      - key: INTERVIEW_REELS_COOKIES_B64
+        sync: false                  # (선택) YouTube cookies.txt를 base64로 — 데이터센터 IP 봇 차단 대응

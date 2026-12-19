@@ -1,0 +1,44 @@
+{
+  "hosting": {
+    "provider": "supabase",
+    "supabase": {
+      "url": "https://xxxx.supabase.co",
+      "service_key": "YOUR_SUPABASE_SERVICE_ROLE_KEY",
+      "bucket": "reels",
+      "prefix": "reels"
+    },
+    "s3": {
+      "endpoint": "https://<account-id>.r2.cloudflarestorage.com",
+      "bucket": "reels",
+      "region": "auto",
+      "access_key_id": "YOUR_ACCESS_KEY_ID",
+      "secret_access_key": "YOUR_SECRET_ACCESS_KEY",
+      "public_base_url": ""
+    },
+    "github": {
+      "repo": "your-github-name/your-media-repo",
+      "token": "YOUR_GITHUB_TOKEN_WITH_CONTENTS_WRITE",
+      "tag_prefix": "media"
+    }
+  },
+  "channels": {
+    "default": {
+      "label": "MY CHANNEL",
+      "youtube": {
+        "client_id": "YOUR_CLIENT_ID.apps.googleusercontent.com",
+        "client_secret": "YOUR_CLIENT_SECRET",
+        "refresh_token": "YOUR_REFRESH_TOKEN",
+        "privacy_status": "public",
+        "category_id": "28"
+      },
+      "instagram": {
+        "ig_user_id": "17841400000000000",
+        "access_token": "YOUR_LONG_LIVED_INSTAGRAM_TOKEN"
+      },
+      "threads": {
+        "user_id": "me",
+        "access_token": "YOUR_LONG_LIVED_THREADS_TOKEN"
+      }
+    }
+  }
+}
